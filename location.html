@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>찾아오시는 길 | 한옥숙박체험관</title><meta name="description" content="한옥숙박체험관 찾아오시는 길: 자가용, 고속버스터미널·전주역 대중교통 안내와 가까운 관광지.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/common.css">
+<style>
+.way{max-width:760px;margin:0 auto}
+.addr{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--red);padding:22px 24px;margin-bottom:28px}
+.addr b{font:700 19px var(--serif);display:block;margin-bottom:4px}
+.addr p{margin:2px 0;font-size:15.5px}
+.way h3{font:700 22px var(--serif);margin:0 0 12px;display:flex;align-items:center}
+.way h3 .mark{margin-right:10px}
+.blk{margin-bottom:26px}
+.blk p{font-size:15px;color:var(--stone);margin-bottom:8px}
+.bus{background:var(--white);border:1px solid var(--line);padding:14px 18px;margin-bottom:10px;font-size:14.5px}
+.bus b{color:var(--red);margin-right:6px}
+.bus em{font-style:normal;color:var(--pine);font-weight:700}
+.bus small{display:block;color:var(--stone);margin-top:2px}
+.loc{display:grid;grid-template-columns:1fr 2fr;height:420px;border:1px solid var(--line)}
+.loc .shots{display:grid;grid-template-rows:1fr 1fr;min-height:0}
+.loc img{width:100%;height:100%;object-fit:cover;min-height:0;display:block}
+.loc .shots img:first-child{object-position:left}
+.loc iframe{width:100%;height:100%;border:0}
+.loc-cap{text-align:center;margin:18px 0 44px}
+.loc-cap b{display:block;font:700 20px/1.6 var(--serif);word-break:keep-all;margin-bottom:12px}
+@media(max-width:700px){.loc{grid-template-columns:1fr;height:auto}.loc .shots{grid-template-rows:none;grid-template-columns:1fr 1fr;height:160px}.loc iframe{height:320px}}
+.near{background:var(--white)}
+.nc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.nc a{display:block;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--wood);padding:24px;transition:transform .2s}
+.nc a:hover{transform:translateY(-4px)}
+.nc b{display:block;font:900 22px var(--serif);margin-bottom:4px}
+.nc span{font-size:14.5px;color:var(--stone)}
+</style></head><body>
+<header id="hd"><div class="wrap"><a class="logo" href="index.html">한옥숙박체험관</a><button class="menu-btn" aria-label="메뉴 열기" aria-expanded="false">☰</button><nav><a href="rooms.html">객실</a><a href="gallery.html">갤러리</a><a href="guide.html">이용안내</a><a href="perks.html">이용 혜택</a><a href="travel.html">한옥마을 여행</a><a href="location.html" aria-current="page">찾아오시는 길</a><a class="btn" href="index.html#book">예약하기</a></nav></div></header>
+<main>
+<div class="phero" style="background-image:url(images/2.jpg)"><div class="wrap"><small>Location</small><h1>찾아오시는 길</h1><p>한옥마을 한가운데, 걸어서 닿는 하룻밤.</p></div></div>
+<div class="crumb"><div class="wrap"><a href="index.html">홈</a><span>/</span><b>찾아오시는 길</b><div class="sub"><a href="rooms.html">객실 안내</a><a href="gallery.html">갤러리</a><a href="guide.html">이용안내</a><a href="perks.html">이용 혜택</a><a href="travel.html">전주한옥마을여행</a><a href="location.html" aria-current="page">찾아오시는 길</a><a href="index.html#book">실시간 예약</a></div></div></div>
+
+<section><div class="wrap">
+ <h2 class="rv">찾아오시는 길</h2>
+ <p class="lead rv">전주 한옥마을 중심에 있어 대중교통으로도, 자가용으로도 찾아오기 편해요.</p>
+ <div class="loc rv">
+  <div class="shots"><img src="images/35.jpg" alt="한옥숙박체험관 전경"><img src="images/33.jpg" alt="한옥숙박체험관 골목 입구"></div>
+  <iframe src="https://maps.google.com/maps?q=%EC%A0%84%EB%B6%81%20%EC%A0%84%EC%A3%BC%EC%8B%9C%20%EC%99%84%EC%82%B0%EA%B5%AC%20%EC%9D%80%ED%96%89%EB%A1%9C%2056-1&z=17&hl=ko&output=embed" title="한옥숙박체험관 위치 지도" loading="lazy" allowfullscreen></iframe>
+ </div>
+ <div class="loc-cap rv"><b>한옥숙박체험관 네비주소 : 전북 전주시 완산구 은행로 56-1</b><a class="btn" id="mapBtn" target="_blank" rel="noopener">네이버 지도 열기</a></div>
+ <div class="way">
+  <div>
+   <div class="addr rv"><b>한옥숙박체험관</b><p id="addrLine"></p><p id="telLine"></p></div>
+
+   <div class="blk rv"><h3><span class="mark"></span>자가용</h3>
+    <p>내비게이션에 <b>“한옥숙박체험관”</b>을 검색해 주세요. 골목이 좁은 한옥마을이므로 전주 한옥마을 공영주차장을 이용하시길 권해 드려요.</p>
+    <p>숙박영수증을 지참하면 24시간 <b>7,200원</b>(50% 할인)에 이용하실 수 있습니다.</p></div>
+
+   <div class="blk rv"><h3><span class="mark"></span>대중교통</h3>
+    <p><b>전주고속버스터미널에서</b></p>
+    <div class="bus"><b>일반버스 350, 430</b> 고속버스터미널(구 국민은행 앞) 정류장 승차 → <em>오목대 한옥마을</em> 정류장 하차</div>
+    <div class="bus"><b>일반버스 8-2, 6001</b> 고속버스터미널(구 국민은행 앞) 정류장 승차 → <em>기린대로 병무청</em> 정류장 하차</div>
+    <p style="margin-top:14px"><b>전주역에서</b></p>
+    <div class="bus"><b>일반버스 545</b> 전주역첫마중길 정류장 승차 → <em>전동성당 한옥마을</em> 정류장 하차</div>
+    <div class="bus"><b>일반버스 119, 513</b> 전주역첫마중길 정류장 승차 → <em>기린대로 병무청</em> 정류장 하차</div>
+    <p class="note" style="margin-top:8px">하차 후 한옥마을 안쪽으로 걸어 이동합니다. 노선은 바뀔 수 있으니 출발 전에 지도 앱으로 확인해 주세요.</p></div>
+  </div>
+ </div>
+</div></section>
+<div class="cta-band"><div class="wrap rv"><h2>전주 한옥에서의 하룻밤</h2><p>날짜와 인원을 고르면 예약 가능한 객실을 바로 확인할 수 있어요.</p><a class="btn" href="index.html#book">예약하기</a> <a class="btn ghost" href="rooms.html">객실 보기</a></div></div>
+</main>
+<footer><div class="wrap"><span>© <span id="yr"></span> 한옥숙박체험관 · Jeonju Hanok Korean House</span><span>전북 전주 한옥마을<a href="rooms.html">객실</a><a href="gallery.html">갤러리</a><a href="guide.html">이용안내</a><a href="perks.html">이용 혜택</a><a href="travel.html">한옥마을 여행</a><a href="location.html">찾아오시는 길</a></span></div></footer>
+<script src="js/common.js"></script><script src="js/page.js"></script><script>
+const S=window.SITE;
+document.getElementById('addrLine').innerHTML=S.addr?'주소 · '+S.addr:'주소 · 전북 전주 한옥마을 (정확한 위치는 아래 지도에서 확인하세요)';
+document.getElementById('telLine').innerHTML=S.tel?'문의 · <a href="tel:'+S.tel.replace(/[^0-9+]/g,'')+'">'+S.tel+'</a>':'문의 · 네이버 예약 페이지에서 문의하실 수 있어요';
+document.getElementById('mapBtn').href=S.naver;
+</script>
+<script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
+</body></html>

@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한옥숙박체험관 | 전주 한옥마을 70년 고택 스테이</title>
+<meta name="description" content="전주 한옥마을 중심, 70년 된 고택에서 머무는 한옥숙박체험관. 객실 안내와 예약 문의.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#241e19;--paper:#fbf8f1;--white:#fffffc;--pine:#2c5146;--pine-bg:#2b2b2b;--cream:#f3ecdd;--red:#9a3b2d;--stone:#766c60;--line:#ebe4d6;--wood:#8a5a32;
+--serif:"Noto Sans KR","Malgun Gothic",sans-serif;--sans:"Noto Sans KR","Malgun Gothic",sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:400 16px/1.7 var(--sans);color:var(--ink);background:var(--paper)}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:88px 0}
+h2{font:700 clamp(26px,4vw,38px)/1.3 var(--serif);margin-bottom:12px}
+.lead{color:var(--stone);max-width:56ch;margin-bottom:36px}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;padding:12px 26px;border-radius:2px;font-weight:700;text-decoration:none}
+.btn:hover{background:#7f2f23}
+.btn.ghost{background:transparent;border:1px solid currentColor}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,color .3s;color:#fff}
+header.solid{background:rgba(255,254,251,.96);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:900 20px var(--serif);color:inherit;text-decoration:none}
+nav{display:flex;gap:26px;align-items:center}
+nav a{color:inherit;text-decoration:none;font-size:15px}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+nav .btn{padding:7px 18px;color:#fff}
+nav{gap:22px}nav a{white-space:nowrap}
+header.open{background:rgba(255,254,251,.97);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.menu-btn{display:none;background:none;border:0;width:44px;height:44px;color:inherit;font-size:26px;line-height:1}
+@media(max-width:1020px){
+ .menu-btn{display:block}
+ nav{position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--white);color:var(--ink);padding:6px 20px 18px;border-bottom:1px solid var(--line);display:none}
+ header.open nav{display:flex}
+ nav a{padding:13px 4px;border-bottom:1px solid var(--line);font-size:16px}
+ nav .btn{margin-top:14px;text-align:center;padding:12px;border:0;color:#fff}
+}
+/* teaser cards -> sub pages */
+.tz{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.tz a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:340px;padding:28px;color:#fff;text-decoration:none;background:#cbb89a center/cover;overflow:hidden}
+.tz a::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(32,24,16,.62),rgba(32,24,16,0) 68%);transition:background .3s}
+.tz a:hover::before{background:linear-gradient(to top,rgba(32,24,16,.72),rgba(32,24,16,.2) 78%)}
+.tz a>*{position:relative}
+.tz small{font:italic 500 16px var(--serif);letter-spacing:.06em;opacity:.9}
+.tz b{font:900 26px var(--serif);margin:2px 0 6px}
+.tz span{font-size:14.5px;opacity:.92}
+.tz i{font-style:normal;margin-top:14px;font-size:14px;border-bottom:1px solid #fff;align-self:flex-start}
+footer a{color:inherit;text-decoration:none;margin-left:14px}footer a:hover{text-decoration:underline}
+/* hero */
+.hero{position:relative;height:100svh;min-height:560px;background:#cbb89a;overflow:hidden;color:#fff;display:flex;align-items:flex-end}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .8s ease}
+.slide video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.hero{touch-action:pan-y;user-select:none;cursor:grab}
+.hero.drag{cursor:grabbing}
+.hero.drag .slide{transition:none}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(32,24,16,.58),rgba(32,24,16,0) 62%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:84px;width:100%}
+.hero h1{font:700 clamp(34px,6.5vw,68px)/1.2 var(--sans);letter-spacing:-.02em;max-width:14em;margin-bottom:16px}
+.hero h1,.hero p{text-shadow:0 1px 14px rgba(30,20,10,.5)}
+.hero p{max-width:46ch;opacity:.92;margin-bottom:28px}
+.dots{position:absolute;z-index:2;right:20px;bottom:30px;display:flex;gap:8px}
+.dots button{width:28px;height:4px;border:0;background:#fff6;padding:0}
+.dots button.on{background:#fff}
+/* rooms */
+.tools{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;padding:14px 0;border-block:1px solid var(--line);margin-bottom:28px}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:34px;height:34px;border:1px solid var(--line);background:var(--white);border-radius:50%;font-size:18px;line-height:1}
+.step b{min-width:2.5em;text-align:center}
+.step .all{display:flex;align-items:center;gap:6px;width:auto;border-radius:30px;padding:0 16px;margin-right:8px;font-size:14px;border-color:var(--pine);color:var(--pine)}
+.step .go{width:auto;border-radius:30px;padding:0 20px;font-size:14px;background:var(--pine);border-color:var(--pine);color:#fff}
+select,input,textarea{background:var(--white);border:1px solid var(--line);border-radius:2px;padding:9px 12px;width:100%}
+.tools select{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px}
+.card{background:var(--white);border:1px solid var(--line);text-align:left;padding:0;display:flex;flex-direction:column}
+.card img{aspect-ratio:3/2;object-fit:cover;width:100%}
+.card .body{padding:18px 20px 22px}
+.pic{position:relative;overflow:hidden}
+.pic .nav{width:34px;height:46px;font-size:22px;opacity:0;transition:opacity .2s}
+.card:hover .pic .nav,.pic .nav:focus-visible{opacity:1}
+@media(hover:none){.pic .nav{opacity:1}}
+.pic .cnt{position:absolute;right:8px;bottom:8px;background:#000a;color:#fff;font-size:12px;padding:1px 9px;border-radius:12px}
+.more{display:inline-block;align-self:flex-start;margin-top:10px;color:var(--pine);font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.card h3{font:700 21px var(--serif);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h3 small{font:500 13px var(--sans);color:var(--pine)}
+.card p{color:var(--stone);font-size:14.5px;margin:6px 0 12px}
+.price{font-weight:700}
+.price span{font-weight:400;color:var(--stone);font-size:14px}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--stone);border:1px dashed var(--line)}
+/* dialogs */
+dialog{border:0;padding:0;max-width:min(900px,94vw);width:100%;background:var(--white);color:var(--ink);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(40,30,20,.6)}
+.x{position:absolute;top:8px;right:10px;z-index:3;background:#000a;color:#fff;border:0;width:38px;height:38px;border-radius:50%;font-size:22px}
+.stage{position:relative;background:#000}
+.stage img{width:100%;max-height:70vh;object-fit:contain;margin:auto;aspect-ratio:3/2}
+.nav{position:absolute;top:50%;translate:0 -50%;background:#000a;color:#fff;border:0;width:42px;height:56px;font-size:24px}
+.nav.p{left:0}.nav.n{right:0}
+.lb{background:#000;max-width:96vw}
+.lb figcaption{color:#fff;padding:10px 16px;font-size:14px}
+/* gallery */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tabs button{border:1px solid var(--line);background:var(--white);padding:7px 18px;border-radius:30px}
+.tabs button[aria-pressed=true]{background:var(--pine);color:#fff;border-color:var(--pine)}
+.masonry{columns:3 240px;column-gap:14px}
+.masonry button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:none;break-inside:avoid}
+.masonry img{width:100%;transition:filter .2s}
+.masonry button:hover img{filter:brightness(.85)}
+/* main gallery */
+.photos{background:var(--cream)}
+.photos .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:28px}
+.photos .head .lead{margin-bottom:0}
+.photos .head h2{margin-bottom:12px}
+.head2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:28px}
+.head2 .lead{margin-bottom:0}
+.head2 h2{margin-bottom:12px}
+/* 흐르는 사진 : 높이는 --fh, 사진 폭은 --fw 로 조절 */
+.flow{--fw:clamp(170px,21vw,300px);--fh:clamp(220px,27vw,390px);position:relative;height:calc(var(--fh)*1.45);overflow:hidden;transform-style:flat}
+.flow button{position:absolute;left:50%;top:50%;width:var(--fw);height:var(--fh);margin:calc(var(--fh)/-2) 0 0 calc(var(--fw)/-2);padding:0;border:0;background:#d9cdb6;overflow:hidden;backface-visibility:hidden}
+.flow img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.flow{touch-action:pan-y;user-select:none}
+.flow,.flow button{cursor:grab}
+.flow.dragging,.flow.dragging button{cursor:grabbing}
+.zoom{position:fixed;z-index:15;object-fit:cover;max-width:none;pointer-events:none;box-shadow:0 18px 50px rgba(30,20,10,.35);transition:left .35s,top .35s,width .35s,height .35s}
+.pmore{margin-top:28px;text-align:center}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+.card .body{flex:1}
+.card .price{margin-top:auto}
+/* booking */
+.book{background:var(--pine-bg);color:#fff}
+.book .lead{color:#e6f0eb}
+.bk{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:start}
+@media(max-width:820px){.bk{grid-template-columns:1fr}}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form .full{grid-column:1/-1}
+label{font-size:14px;display:block;margin-bottom:4px}
+input,select,textarea{color:var(--ink)}
+.panel{background:var(--white);color:var(--ink);padding:24px;border-radius:2px}
+.panel h3{font:700 20px var(--serif);margin-bottom:10px}
+.sum{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin-bottom:12px}
+.sum b.t{font-size:22px;color:var(--red)}
+.note{font-size:13px;color:var(--stone)}
+.msg{margin-top:4px;font-size:14px;min-height:1.4em;color:#ffd9d2}
+.res{border-top:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;gap:10px;font-size:14.5px}
+.res button{border:1px solid var(--line);background:none;padding:2px 10px;font-size:13px;height:fit-content}
+.ok{background:#eef5f1;border-left:4px solid var(--pine);padding:12px 14px;margin-bottom:12px;font-size:14.5px}
+/* perks */
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.perk{background:var(--white);border-top:4px solid var(--red);padding:24px}
+.perk h3{font:700 19px var(--serif);margin-bottom:6px}
+.perk strong{color:var(--red)}
+footer{background:var(--cream);color:#6a5f52;border-top:1px solid var(--line);padding:36px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+/* reveal up : 거리(40px)와 속도(.8s)는 여기서 조절 */
+.reveal-up{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal-up.is-visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* 첫 화면 배너 등장 : 속도(1.6s, 1.2s)와 올라오는 거리(40px)는 여기서 조절 */
+.hero .slide,.hero .wrap{opacity:0}
+.hero.ready .slide{animation:heroFade 1.6s ease both}
+.hero.ready .wrap{animation:heroUp 1.2s cubic-bezier(.2,.7,.2,1) .4s both}
+@keyframes heroFade{from{opacity:0}to{opacity:1}}
+@keyframes heroUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hero .slide,.hero .wrap{opacity:1;animation:none!important}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="wrap">
+  <a class="logo" href="#top">한옥숙박체험관</a>
+  <button class="menu-btn" aria-label="메뉴 열기" aria-expanded="false">☰</button><nav><a href="rooms.html">객실</a><a href="gallery.html">갤러리</a><a href="guide.html">이용안내</a><a href="perks.html">이용 혜택</a><a href="travel.html">한옥마을 여행</a><a href="location.html">찾아오시는 길</a><a class="btn" href="#book">예약하기</a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero" id="hero">
+  <div class="wrap">
+    <h1>한옥숙박체험관</h1>
+    <p>한옥마을 중심에 자리한 한옥숙박체험관. 마당과 골목을 걸어 나가면 한옥마을 여행이 바로 시작됩니다.</p>
+    <a class="btn" href="rooms.html">객실 둘러보기</a>
+  </div>
+  <div class="dots" id="dots"></div>
+</div>
+
+<section id="more"><div class="wrap">
+  <h2>한옥숙박체험관 둘러보기</h2>
+  <p class="lead">객실과 사진, 이용 정보를 페이지별로 모았어요. 누르면 해당 페이지로 이동합니다.</p>
+  <div class="tz">
+    <a href="rooms.html" style="background-image:url(images/2-1.jpg)"><small>Rooms</small><b>객실 안내</b><span>한옥 1~8호 객실 사진과 1박 요금, 인원별 객실 찾기</span><i>자세히 보기 →</i></a>
+    <a href="gallery.html" style="background-image:url(images/21.jpg)"><small>Gallery</small><b>갤러리</b><span>마당과 골목, 객실 소품, 공용 공간 사진</span><i>자세히 보기 →</i></a>
+    <a href="guide.html" style="background-image:url(images/8.jpg)"><small>Guide</small><b>이용안내</b><span>객실 요금, 입·퇴실 시간, 예약과 환불 규정</span><i>자세히 보기 →</i></a>
+    <a href="perks.html" style="background-image:url(images/20.jpg)"><small>Benefits</small><b>이용 혜택</b><span>족욕 20% 할인, 공영주차장 50% 할인 등 숙박객 혜택</span><i>자세히 보기 →</i></a>
+    <a href="travel.html" style="background-image:url(images/9.jpg)"><small>Travel</small><b>전주한옥마을 여행</b><span>경기전·전동성당·풍남문·오목대, 걸어서 다녀오는 명소</span><i>자세히 보기 →</i></a>
+    <a href="location.html" style="background-image:url(images/16.jpg)"><small>Location</small><b>찾아오시는 길</b><span>자가용·고속버스터미널·전주역에서 오는 방법</span><i>자세히 보기 →</i></a>
+  </div>
+</div></section>
+
+<section id="photos" class="photos"><div class="wrap">
+  <div class="head">
+    <div>
+      <h2>한눈에 보는 한옥숙박체험관</h2>
+      <p class="lead">마당과 골목, 객실 소품, 공용 공간까지. 사진에 마우스를 올리면 크게 보여요. 좌우로 끌어서 넘겨 볼 수도 있어요.</p>
+    </div>
+    <a class="btn ghost" href="gallery.html" style="color:var(--pine)">갤러리 전체 보기 →</a>
+  </div>
+</div>
+  <div class="flow" id="flow"></div>
+</section>
+
+<section id="roomlist"><div class="wrap">
+  <div class="head2">
+    <div>
+      <h2>객실 안내</h2>
+      <p class="lead">모든 객실에 욕실이 있고, 최소 1박부터 예약할 수 있어요. 사진을 넘겨 객실을 미리 만나 보세요.</p>
+    </div>
+    <a class="btn ghost" href="rooms.html" style="color:var(--pine)">객실 전체 보기 →</a>
+  </div>
+  <div class="grid" id="roomGrid"></div>
+</div></section>
+
+<section id="book" class="book"><div class="wrap">
+  <h2>예약하기</h2>
+  <p class="lead">날짜와 인원을 고르면 예약 가능한 객실과 예상 요금이 바로 계산됩니다.</p>
+  <div class="bk">
+    <form id="form" novalidate>
+      <div><label for="in">체크인</label><input type="date" id="in" required></div>
+      <div><label for="out">체크아웃</label><input type="date" id="out" required></div>
+      <div><label for="gs">인원</label><input type="number" id="gs" min="1" max="6" value="2" required></div>
+      <div><label for="room">객실</label><select id="room" required></select></div>
+      <div><label for="nm">예약자 이름</label><input id="nm" autocomplete="name" required></div>
+      <div><label for="tel">연락처</label><input id="tel" type="tel" autocomplete="tel" placeholder="010-0000-0000" required></div>
+      <div class="full"><label for="memo">요청 사항 (선택)</label><textarea id="memo" rows="2"></textarea></div>
+      <div class="full"><button class="btn" type="submit">예약 요청하기</button><p class="msg" id="msg" role="alert"></p></div>
+    </form>
+    <div>
+      <div class="panel" style="margin-bottom:18px">
+        <h3>예상 요금</h3>
+        <div class="sum" id="sum"><span>날짜와 객실을 선택해 주세요.</span><span></span></div>
+        <p class="note">요금은 객실별 최저가(일~목)와 최고가(금·토) 기준 예상 금액이며, 실제 요금은 예약 확정 시 안내됩니다.</p>
+      </div>
+      <div class="panel"><h3>내 예약 요청</h3><div id="mine"></div></div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> 한옥숙박체험관 · Jeonju Hanok Korean House</span><span>전북 전주 한옥마을<a href="rooms.html">객실</a><a href="gallery.html">갤러리</a><a href="guide.html">이용안내</a><a href="perks.html">이용 혜택</a><a href="travel.html">한옥마을 여행</a><a href="location.html">찾아오시는 길</a></span></div></footer>
+
+
+<dialog id="ld" class="lb"><button class="x" data-close aria-label="닫기">×</button>
+  <div class="stage"><img id="limg" alt=""><button class="nav p" id="lp" aria-label="이전 사진">‹</button><button class="nav n" id="ln" aria-label="다음 사진">›</button></div>
+  <figcaption id="lcap"></figcaption>
+</dialog>
+
+<script src="js/rooms.js"></script>
+<script src="js/fade.js"></script>
+<script>
+(function(){const hd=document.getElementById('hd'),b=hd.querySelector('.menu-btn');
+ b.addEventListener('click',()=>{const o=hd.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'×':'☰'});
+ hd.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{hd.classList.remove('open');b.textContent='☰'}))})();
+</script>
+<script>
+const $=s=>document.querySelector(s), won=n=>n.toLocaleString('ko-KR')+'원';
+
+const img=n=>`images/${n}.jpg`;
+const BK='hanok_bookings_v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(BK)||'[]')}catch(e){return []}};
+const save=a=>{try{localStorage.setItem(BK,JSON.stringify(a));return true}catch(e){return false}};
+let mem=load();
+
+/* header + hero */
+let sx=null,dx=0;
+const hd=$('#hd');addEventListener('scroll',()=>hd.classList.toggle('solid',scrollY>60),{passive:true});hd.classList.toggle('solid',scrollY>60);
+$('#yr').textContent=new Date().getFullYear();
+const hero=$('#hero'),HS=['1','2','3','4'],dots=$('#dots');let hi=0,ht;
+HS.forEach((s,i)=>{const d=document.createElement('div');d.className='slide'+(i?'':' on');d.style.backgroundImage=`url(${img(s)})`;hero.prepend(d);
+ if(!i){const v=document.createElement('video'); // 첫 번째 배너는 영상 (1.jpg는 로딩 중 대체 이미지)
+  v.src='images/main.mp4';v.muted=v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.setAttribute('aria-hidden','true');d.append(v)}
+ const b=document.createElement('button');b.ariaLabel=`${i+1}번째 사진`;b.onclick=()=>{go(i);play()};dots.append(b)});
+const slides=[...hero.querySelectorAll('.slide')].reverse(),pos=[];
+// dx: 드래그한 거리(px)
+function place(dx=0){const n=HS.length;slides.forEach((s,i)=>{const o=(i-hi+n+1)%n-1,far=pos[i]!==undefined&&Math.abs(o-pos[i])>1;
+ if(far)s.style.transition='none';
+ s.style.transform=`translateX(calc(${o*100}% + ${dx}px))`;
+ if(far){s.offsetWidth;s.style.transition=''}pos[i]=o})}
+const vid=slides[0].querySelector('video');
+function go(n){const prev=hi;hi=(n+HS.length)%HS.length;place();
+ if(hi===0&&prev!==0)vid.currentTime=0; // 다시 돌아오면 처음부터 재생
+ [...dots.children].forEach((b,i)=>b.classList.toggle('on',i===hi))}
+// 영상은 끝까지 재생한 뒤 넘어가고, 사진은 5.5초마다 넘어감
+const next=()=>{go(hi+1);play()};
+function play(){clearTimeout(ht);
+ if(hi!==0){vid.pause();ht=setTimeout(next,5500);return}
+ if(vid.error){ht=setTimeout(next,5500);return}
+ if(vid.ended)vid.currentTime=0;
+ vid.play().catch(e=>{if(e.name!=='AbortError'&&hi===0){clearTimeout(ht);ht=setTimeout(next,5500)}})} // 자동재생이 막힌 경우
+vid.addEventListener('ended',()=>{if(hi===0&&sx===null)next()});
+vid.addEventListener('error',()=>{if(hi===0)play()});
+go(0);
+// 첫 배너 이미지가 준비되면 fade-in 시작
+const first=new Image();first.onload=first.onerror=()=>hero.classList.add('ready');first.src=img(HS[0]);
+
+/* 잡고 좌우로 넘기기 */
+play();
+hero.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('a,button'))return;
+ sx=e.clientX;dx=0;clearTimeout(ht);hero.classList.add('drag');hero.setPointerCapture(e.pointerId)});
+hero.addEventListener('pointermove',e=>{if(sx===null)return;dx=e.clientX-sx;place(dx)});
+const end=()=>{if(sx===null)return;sx=null;hero.classList.remove('drag');
+ go(Math.abs(dx)>60?hi+(dx<0?1:-1):hi);play()}; // 60px 이상 끌면 넘어감
+hero.addEventListener('pointerup',end);
+hero.addEventListener('pointercancel',end);
+
+/* booking */
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const today=new Date(),tmr=new Date(today.getFullYear(),today.getMonth(),today.getDate()+1);
+$('#in').min=iso(today);$('#out').min=iso(tmr);
+function nightsOf(i,o){const r=[];if(!i||!o)return r;for(let d=parse(i);d<parse(o);d.setDate(d.getDate()+1))r.push(new Date(d));return r}
+const busy=(rid,ns)=>mem.some(b=>b.room===rid&&nightsOf(b.in,b.out).some(n=>ns.some(m=>iso(m)===iso(n))));
+function calc(){
+ const i=$('#in').value,o=$('#out').value,g=+$('#gs').value||1,ns=nightsOf(i,o);
+ if(i){const m=new Date(parse(i));m.setDate(m.getDate()+1);$('#out').min=iso(m);if(o&&o<=i)$('#out').value=''}
+ const cur=+$('#room').value||0;
+ $('#room').innerHTML='<option value="">객실 선택</option>'+ROOMS.map(r=>{
+  const why=r.cap<g?`최대 ${r.cap}인`:(ns.length&&busy(r.id,ns)?'예약 불가':'');
+  return `<option value="${r.id}"${why?' disabled':''}>${r.name} (최대 ${r.cap}인)${why?' – '+why:''}</option>`}).join('');
+ const ok=ROOMS.find(r=>r.id===cur&&r.cap>=g&&!(ns.length&&busy(r.id,ns)));
+ if(ok)$('#room').value=cur;
+ const r=ROOMS.find(x=>x.id===+$('#room').value);
+ if(!r||!ns.length){$('#sum').innerHTML='<span>날짜와 객실을 선택해 주세요.</span><span></span>';return null}
+ const wk=ns.filter(d=>d.getDay()===5||d.getDay()===6).length,wd=ns.length-wk,tot=wd*r.min+wk*r.max;
+ $('#sum').innerHTML=`<span>${r.name} · ${ns.length}박</span><span></span>
+  ${wd?`<span>일~목 ${wd}박 × ${won(r.min)}</span><span>${won(wd*r.min)}</span>`:''}
+  ${wk?`<span>금·토 ${wk}박 × ${won(r.max)}</span><span>${won(wk*r.max)}</span>`:''}
+  <b>합계(예상)</b><b class="t">${won(tot)}</b>`;
+ return tot}
+['in','out','gs','room'].forEach(id=>$('#'+id).addEventListener('change',calc));
+$('#gs').addEventListener('input',calc);
+
+function renderMine(){
+ $('#mine').innerHTML=mem.length?mem.slice().reverse().map(b=>{const r=ROOMS.find(x=>x.id===b.room);
+  return `<div class="res"><span><b>${r.name}</b> · ${b.in} ~ ${b.out}<br>${b.guests}명 · ${b.name} · ${won(b.total)}<br><span class="note">접수번호 ${b.id}</span></span><button data-c="${b.id}">취소</button></div>`}).join(''):'<p class="note">아직 접수한 예약 요청이 없습니다.</p>'}
+$('#mine').onclick=e=>{const id=e.target.dataset.c;if(id&&confirm('이 예약 요청을 취소할까요?')){mem=mem.filter(b=>b.id!==id);save(mem);renderMine();calc()}};
+$('#form').addEventListener('submit',e=>{
+ e.preventDefault();const m=$('#msg');m.style.color='#ffd9d2';
+ const v=id=>$('#'+id).value.trim(),ns=nightsOf(v('in'),v('out')),rid=+v('room'),g=+v('gs');
+ if(!ns.length)return m.textContent='체크인·체크아웃 날짜를 확인해 주세요. 최소 1박입니다.';
+ if(!rid)return m.textContent='객실을 선택해 주세요.';
+ if(!v('nm'))return m.textContent='예약자 이름을 입력해 주세요.';
+ if(!/^[0-9\-\s+]{9,15}$/.test(v('tel')))return m.textContent='연락처를 숫자로 입력해 주세요. 예: 010-0000-0000';
+ if(busy(rid,ns))return m.textContent='선택한 날짜에 이미 예약된 객실입니다. 다른 날짜나 객실을 골라 주세요.';
+ const total=calc();
+ const b={id:'H'+Date.now().toString(36).toUpperCase(),room:rid,in:v('in'),out:v('out'),guests:g,name:v('nm'),tel:v('tel'),memo:v('memo'),total};
+ mem.push(b);save(mem);renderMine();calc();
+ $('#mine').insertAdjacentHTML('afterbegin',`<div class="ok">예약 요청이 접수되었습니다. 접수번호 <b>${b.id}</b></div>`);
+ m.style.color='#cdeede';m.textContent='접수되었습니다. 아래 "내 예약 요청"에서 확인하세요.';
+ e.target.reset();$('#gs').value=2;calc()});
+
+renderMine();calc();
+</script>
+<script>
+/* main gallery */
+(function(){
+ const SHOTS=[
+  ['1','마당과 한옥 전경'],['9','해 질 녘 한옥마을 골목'],['3','밤의 마당'],['20','마당의 파라솔 쉼터'],
+  ['21','꽃이 핀 마당'],['18','저녁 마당'],['16','숙소 앞 골목'],['24','벽돌 담장 골목'],
+  ['19','밤의 골목 간판'],['8','객실 앞 툇마루'],['14','툇마루가 있는 한옥'],['6','능소화가 핀 담장'],
+  ['7','골목 입구 간판'],['15','골목 안내 간판'],['27','골목 풍경'],['5','한옥 문살 창호'],
+  ['11','창호 너머 풍경'],['23','한복 문양 이불'],['25','수건과 어메니티'],['12','옷걸이와 거울'],
+  ['4','다기 세트'],['10','화분과 열매'],
+  ['2','공용 주방'],['13','공용 주방 한켠'],['28','공용 주방의 커피 머신'],['29','공용 주방 선반'],['26','토스트와 커피']
+ ];
+ const grid=document.getElementById('flow'),ld=document.getElementById('ld');let gi=0;
+ grid.innerHTML=SHOTS.map((s,i)=>`<button data-i="${i}" aria-label="${s[1]} 크게 보기"><img src="${img(s[0])}" alt="${s[1]}" draggable="false"></button>`).join('');
+ function show(i){gi=(i+SHOTS.length)%SHOTS.length;fadeTo(document.getElementById('limg'),img(SHOTS[gi][0]),SHOTS[gi][1]);
+  document.getElementById('lcap').textContent=`${SHOTS[gi][1]} (${gi+1}/${SHOTS.length})`}
+ grid.onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=document.getElementById('limg');l.src=img(SHOTS[+b.dataset.i][0]);show(+b.dataset.i);ld.showModal()};
+ document.getElementById('lp').onclick=()=>show(gi-1);
+ document.getElementById('ln').onclick=()=>show(gi+1);
+ document.addEventListener('keydown',e=>{if(!ld.open)return;if(e.key==='ArrowLeft')show(gi-1);if(e.key==='ArrowRight')show(gi+1)});
+ ld.addEventListener('click',e=>{if(e.target===ld||e.target.dataset.close!==undefined)ld.close()});
+
+ /* 좌 → 우 흐름 */
+ const SPEED=45; // 1초에 이동하는 거리(px). 키우면 빨라집니다
+ const GAP=12,cards=[...grid.children],still=matchMedia('(prefers-reduced-motion: reduce)');
+ let off=0,last=0,hover=null,zoom=null,seen=true;
+ function draw(){
+  const W=grid.clientWidth,step=cards[0].offsetWidth+GAP,total=step*cards.length,R=Math.max(W*.6,420);
+  grid.style.perspective=R+'px';
+  cards.forEach((c,i)=>{
+   const x=((i*step+off)%total+total)%total-total/2,t=x/R;
+   if(Math.abs(t)>1.1){c.style.visibility='hidden';return}
+   c.style.visibility='';
+   c.style.transform=`translate3d(${R*Math.sin(t)}px,0,${R*(1-Math.cos(t))}px) rotateY(${-t}rad)`;
+  });
+ }
+ function tick(now){
+  const dt=Math.min(now-(last||now),50)/1000;last=now;
+  if(seen&&!hover&&!drag&&!ld.open&&!still.matches){off+=SPEED*dt;draw()}
+  requestAnimationFrame(tick);
+ }
+ new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(grid);
+ addEventListener('resize',()=>{out();draw()});
+ draw();requestAnimationFrame(tick);
+
+ /* 클릭 앤 드래그: 마우스(손가락)를 따라 좌우로 이동 */
+ let drag=null,dragged=false;
+ grid.addEventListener('pointerdown',e=>{
+  if(e.button!==0)return;
+  drag={id:e.pointerId,start:e.clientX,x:e.clientX};dragged=false;
+ });
+ addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  if(!dragged){
+   if(Math.abs(e.clientX-drag.start)<6)return; // 6px 미만은 클릭으로 처리
+   dragged=true;out();grid.classList.add('dragging');
+  }
+  off+=e.clientX-drag.x;drag.x=e.clientX;draw();
+ });
+ const drop=e=>{if(!drag||e.pointerId!==drag.id)return;drag=null;grid.classList.remove('dragging')};
+ addEventListener('pointerup',drop);
+ addEventListener('pointercancel',drop);
+ // 드래그한 뒤에는 크게 보기 창이 열리지 않게 함
+ grid.addEventListener('click',e=>{if(dragged&&e.detail){e.stopPropagation();dragged=false}},true);
+
+ /* 롤오버: 원본 비율로 확대 / 롤아웃: 원래 크기로 */
+ const place=(el,r)=>Object.assign(el.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+ function over(card){
+  if(drag||hover===card)return;out();hover=card;
+  const im=card.querySelector('img');if(!im.naturalWidth){hover=null;return}
+  const from=card.getBoundingClientRect(),vw=document.documentElement.clientWidth,vh=innerHeight;
+  const w=card.offsetWidth*1.5,h=card.offsetHeight*1.5; // 1.5 = 150%
+  const clamp=(v,min,max)=>Math.max(min,Math.min(v,max));
+  zoom=new Image();zoom.src=im.src;zoom.alt='';zoom.className='zoom';
+  place(zoom,from);document.body.append(zoom);zoom.getBoundingClientRect();
+  place(zoom,{left:clamp(from.left+from.width/2-w/2,12,vw-w-12),top:clamp(from.top+from.height/2-h/2,76,vh-h-12),width:w,height:h});
+ }
+ function out(){
+  if(!hover)return;
+  const z=zoom,card=hover;hover=zoom=null;
+  if(!z)return;
+  place(z,card.getBoundingClientRect());
+  setTimeout(()=>z.remove(),still.matches?0:360);
+ }
+/* cards.forEach(c=>{
+  c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')over(c)});
+  c.addEventListener('pointerleave',out);
+  c.addEventListener('focus',()=>{if(c.matches(':focus-visible'))over(c)});
+  c.addEventListener('blur',out);
+  c.addEventListener('click',out);
+ });*/
+ addEventListener('scroll',out,{passive:true});
+ grid.addEventListener('scroll',()=>grid.scrollLeft=0);
+})();
+</script>
+<script>
+/* main rooms */
+(function(){
+ const NAVER_URL='https://map.naver.com/p/search/%ED%95%9C%EC%98%A5%EC%88%99%EB%B0%95%EC%B2%B4%ED%97%98%EA%B4%80/place/97130487?c=15.00,0,0,0,dh&placePath=%2Fhome%3Fbk_query%3D%ED%95%9C%EC%98%A5%EC%88%99%EB%B0%95%EC%B2%B4%ED%97%98%EA%B4%80%26entry%3Dbmp%26from%3Dmap%26fromPanelNum%3D2%26timestamp%3D202612170912%26locale%3Dko%26svcName%3Dmap_pcv5%26searchText%3D%ED%95%9C%EC%98%A5%EC%88%99%EB%B0%95%EC%B2%B4%ED%97%98%EA%B4%80%26businessCategory%3Dguesthouse';
+ const roomPics=r=>[1,2,3,4,5].map(i=>img(`${r.id}-${i}`)),pos={},grid=document.getElementById('roomGrid');
+ grid.innerHTML=ROOMS.map(r=>{const ps=roomPics(r),k=pos[r.id]=ps.indexOf(img(r.cover));
+  return `<div class="card" data-id="${r.id}"><div class="pic"><img src="${ps[k]}" alt="${r.name} 사진 ${k+1}" loading="lazy">
+  <button class="nav p" data-d="-1" aria-label="${r.name} 이전 사진">‹</button><button class="nav n" data-d="1" aria-label="${r.name} 다음 사진">›</button><span class="cnt">${k+1}/${ps.length}</span></div><div class="body">
+  <h3>${r.name}<small>${r.rate?'★ '+r.rate+' · ':''}${r.rv?'리뷰 '+r.rv:''}</small></h3>
+  <p>${r.desc}</p><p style="margin:0 0 8px">기준 ${r.base}인 · 최대 ${r.cap}인 · 욕실 1</p>
+  <div class="price">${won(r.min)} ~ ${won(r.max)} <span>/ 1박</span></div><a class="more" href="${NAVER_URL}" target="_blank" rel="noopener">상세 보기 · 예약</a></div></div>`}).join('');
+ grid.onclick=e=>{const n=e.target.closest('.nav'),c=e.target.closest('.card');if(!n||!c)return;
+  const r=ROOMS.find(x=>x.id===+c.dataset.id),ps=roomPics(r),k=(pos[r.id]+ +n.dataset.d+ps.length)%ps.length;pos[r.id]=k;
+  fadeTo(c.querySelector('.pic img'),ps[k],`${r.name} 사진 ${k+1}`);c.querySelector('.cnt').textContent=`${k+1}/${ps.length}`};
+})();
+</script>
+<script>
+/* reveal up */
+(function () {
+  // 움직임 줄이기 설정이거나 미지원 브라우저는 효과 없이 바로 보여줌
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      io.unobserve(el); // 한 번만 실행
+      el.style.transitionDelay = (el.dataset.delay || 0) + "s";
+      el.classList.add("is-visible");
+      // 끝나면 정리
+      el.addEventListener("transitionend", function done(e) {
+        if (e.target !== el || e.propertyName !== "transform") return;
+        el.removeEventListener("transitionend", done);
+        el.classList.remove("reveal-up", "is-visible");
+        el.style.transitionDelay = "";
+      });
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -12% 0px" });
+
+  // step: 나란히 있는 요소가 차례로 올라오는 시간차(초)
+  function add(selector, step) {
+    document.querySelectorAll(selector).forEach((el, i) => {
+      el.dataset.delay = (i % 3) * (step || 0);
+      el.classList.add("reveal-up");
+      io.observe(el);
+    });
+  }
+
+  add("section h2");
+  add("section .lead", 0);
+  add(".tz a", 0.15);
+  add("#roomGrid .card", 0.15);
+  add(".gt, .gblock", 0.12);
+  add("#form, .bk > div", 0.15);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이용안내 | 한옥숙박체험관</title><meta name="description" content="한옥숙박체험관 이용안내: 객실 요금, 입·퇴실 시간, 이용 수칙, 예약 방법과 환불 규정.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/common.css">
+<style>/* guide */
+
+.gtop{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:56px}
+.gt{border:1px solid var(--line);border-top:4px solid var(--wood);background:var(--paper);padding:20px 22px;text-align:center}
+.gt small{display:block;color:var(--stone);font-size:13px;letter-spacing:.08em}
+.gt b{display:block;font:900 30px/1.3 var(--serif);color:var(--pine)}
+.gt span{font-size:13.5px;color:var(--stone)}
+.gblock{margin-bottom:64px}
+.gblock:last-child{margin-bottom:0}
+.gblock h3{font:700 24px var(--serif);margin-bottom:6px;display:flex;align-items:center;gap:12px}
+.gblock h3::before{content:"";width:10px;height:10px;background:var(--red);transform:rotate(45deg);flex:none}
+.gblock>.note{margin-bottom:16px}
+.tw{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:560px;text-align:center;font-size:15px}
+th{background:var(--wood);color:#fff;font-weight:500;padding:12px 10px}
+td{padding:12px 10px;border-top:1px solid var(--line);background:var(--white)}
+tbody tr:nth-child(even) td{background:var(--paper)}
+td:first-child{font:700 16px var(--serif)}
+td.hi{color:var(--red);font-weight:700}
+.rules{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 36px}
+.rules li{position:relative;padding:10px 0 10px 22px;border-bottom:1px dashed var(--line);font-size:15px}
+.rules li::before{content:"";position:absolute;left:2px;top:19px;width:7px;height:7px;background:var(--pine);border-radius:50%}
+.rules li.warn::before{background:var(--red)}
+.steps{padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:24px;counter-reset:s}
+.steps li{list-style:none;counter-increment:s;background:var(--paper);border:1px solid var(--line);padding:20px 20px 18px;font-size:15px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;margin-bottom:10px;border-radius:50%;background:var(--pine);color:#fff;font:700 16px var(--serif)}
+.steps b{display:block;font:700 17px var(--serif);margin-bottom:2px}
+.refund{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.refund>div{display:flex;flex-direction:column;background:var(--white);text-align:center}
+.refund small{display:block;color:#fff;background:var(--wood);padding:10px;font-size:14px}
+.refund p{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:108px;margin:0;padding:16px 12px;font-size:15px;line-height:1.5}
+.refund b{display:block;font:900 26px/1.4 var(--serif);color:var(--pine)}
+.refund>div:nth-child(2) b{color:var(--wood)}
+.refund>div:nth-child(3) b{color:var(--red)}
+.contact{display:flex;flex-wrap:wrap;gap:12px 32px;background:var(--paper);border-left:4px solid var(--red);padding:14px 20px;margin-bottom:20px;font-size:15px}
+.contact b{font-family:var(--serif)}
+.gcta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+</style></head><body>
+<header id="hd"><div class="wrap"><a class="logo" href="index.html">한옥숙박체험관</a><button class="menu-btn" aria-label="메뉴 열기" aria-expanded="false">☰</button><nav><a href="rooms.html">객실</a><a href="gallery.html">갤러리</a><a href="guide.html" aria-current="page">이용안내</a><a href="perks.html">이용 혜택</a><a href="travel.html">한옥마을 여행</a><a href="location.html">찾아오시는 길</a><a class="btn" href="index.html#book">예약하기</a></nav></div></header>
+<main>
+<div class="phero" style="background-image:url(images/8.jpg)"><div class="wrap"><small>Guide</small><h1>이용안내</h1><p>머물기 전에 꼭 확인해 주세요. 요금, 규정, 예약과 환불을 한곳에 모았습니다.</p></div></div>
+<div class="crumb"><div class="wrap"><a href="index.html">홈</a><span>/</span><b>이용안내</b><div class="sub"><a href="rooms.html">객실 안내</a><a href="gallery.html">갤러리</a><a href="guide.html" aria-current="page">이용안내</a><a href="perks.html">이용 혜택</a><a href="travel.html">전주한옥마을여행</a><a href="location.html">찾아오시는 길</a><a href="index.html#book">실시간 예약</a></div></div></div>
+<section id="guide"><div class="wrap">
+  <h2 class="rv">이용·예약 안내</h2>
+  <p class="lead rv">고택에서의 하룻밤을 편안하게 보내실 수 있도록, 머물기 전에 꼭 확인해 주세요.</p>
+
+  <div class="gtop">
+    <div class="gt rv"><small>입실</small><b>오후 3:00</b><span>6시 이후 입실은 사전 연락</span></div>
+    <div class="gt rv"><small>퇴실</small><b>오전 10:30</b><span>다음 손님을 위해 지켜 주세요</span></div>
+    <div class="gt rv"><small>사전 체크인 문의</small><b>오후 10:00</b><span>오후 10시 이후 체크인시 꼭 말씀주세요</span></div>
+  </div>
+
+  <div class="gblock rv">
+    <h3>객실 요금</h3>
+    <p class="note">1박 기준 요금입니다. 기준 인원을 초과하면 1인당 10,000원(유아 포함)의 추가 요금이 붙습니다.</p>
+    <div class="tw"><table>
+      <thead><tr><th>객실</th><th>인원</th><th>일~목</th><th>금·토</th></tr></thead>
+      <tbody id="rateBody"></tbody>
+    </table></div>
+  </div>
+
+  <div class="gblock rv">
+    <h3>이용 안내</h3>
+    <ul class="rules">
+      <li>주차는 한옥마을 공영주차장을 이용해 주세요. 숙박영수증을 지참하면 24시간 7,200원(50% 할인)입니다.</li>
+      <li>세면도구(칫솔·면도기 등)는 개인이 준비해 주세요.</li>
+      <li class="warn">나무로 지은 한옥의 특성상 한옥 안에서는 금연입니다.</li>
+      <li class="warn">애완동물 입실 가능합니다.</li>
+      <li>미성년자는 보호자와 함께 입실할 수 있습니다.</li>
+      <li>다음 이용객을 위해 퇴실 시간을 지켜 주세요.</li>
+      <li>오후 10시 이후에는 다른 투숙객을 위해 정숙해 주세요.</li>
+      <li>이용 중 집기의 훼손·분실은 투숙객에게 책임이 있으며, 변상해 주셔야 합니다.</li>
+      <li>투숙객의 부주의로 인한 사고는 책임지지 않습니다.</li>
+    </ul>
+  </div>
+
+  
+
+  <div class="gblock rv">
+    <h3>예약 취소 시 환불 안내</h3>
+    <p class="note">취소 시 입금자명으로 취소 수수료를 제외하고 환불됩니다. 이용일 기준으로 계산합니다.</p>
+    <div class="refund">
+      <div><small>이용 7일 전까지</small><p>결제금액에 대한 취소 <b>수수료 없음</b></p></div>
+      <div><small>이용 6일 ~ 3일 전</small><p><b>50% 환불</b></p></div>
+      <div><small>이용 2일 전 ~ 당일</small><p><b>취소 불가</b></p></div>
+    </div>
+    <div class="gcta"><a class="btn" href="index.html#book">바로 예약하기</a><a class="btn ghost" style="color:var(--pine)" href="rooms.html">객실 다시 보기</a></div>
+  </div>
+</div></section>
+<div class="cta-band"><div class="wrap rv"><h2>전주 한옥에서의 하룻밤</h2><p>날짜와 인원을 고르면 예약 가능한 객실을 바로 확인할 수 있어요.</p><a class="btn" href="index.html#book">예약하기</a> <a class="btn ghost" href="rooms.html">객실 보기</a></div></div>
+</main>
+<footer><div class="wrap"><span>© <span id="yr"></span> 한옥숙박체험관 · Jeonju Hanok Korean House</span><span>전북 전주 한옥마을<a href="rooms.html">객실</a><a href="gallery.html">갤러리</a><a href="guide.html" aria-current="page">이용안내</a><a href="perks.html">이용 혜택</a><a href="travel.html">한옥마을 여행</a><a href="location.html">찾아오시는 길</a></span></div></footer>
+<script src="js/rooms.js"></script><script src="js/common.js"></script><script src="js/page.js"></script>
+<script>
+const won=n=>n.toLocaleString('ko-KR')+'원',S=window.SITE;
+document.getElementById('rateBody').innerHTML=ROOMS.map(r=>`<tr><td>${r.name}</td><td>기준 ${r.base}인 / 최대 ${r.cap}인</td><td>${won(r.min)}</td><td class="hi">${won(r.max)}</td></tr>`).join('');
+document.getElementById('contactBox').innerHTML=(S.bank?`<span><b>입금 계좌</b> ${S.bank}</span>`:'<span><b>입금 계좌</b> 예약 접수 후 문자로 안내해 드립니다.</span>')
+ +(S.tel?`<span><b>예약·문의</b> ${S.tel}</span>`:`<span><b>예약·문의</b> <a href="${S.naver}" target="_blank" rel="noopener" style="color:var(--pine)">네이버 예약·문의 바로가기</a></span>`);
+</script>
+<script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
+</body></html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>갤러리 | 한옥숙박체험관</title><meta name="description" content="한옥숙박체험관 갤러리: 마당과 골목, 객실 소품, 공용 공간 사진.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/common.css">
+<style>/* gallery */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tabs button{border:1px solid var(--line);background:var(--white);padding:7px 18px;border-radius:30px}
+.tabs button[aria-pressed=true]{background:var(--pine);color:#fff;border-color:var(--pine)}
+.masonry{columns:3 240px;column-gap:14px}
+.masonry button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:none;break-inside:avoid}
+.masonry img{width:100%;transition:filter .2s}
+.masonry button:hover img{filter:brightness(.85)}
+dialog{border:0;padding:0;max-width:min(900px,94vw);width:100%;background:var(--white);color:var(--ink);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(40,30,20,.6)}
+.x{position:absolute;top:8px;right:10px;z-index:3;background:#000a;color:#fff;border:0;width:38px;height:38px;border-radius:50%;font-size:22px}
+.stage{position:relative;background:#000}
+.stage img{width:100%;max-height:70vh;object-fit:contain;margin:auto;aspect-ratio:3/2}
+.nav{position:absolute;top:50%;translate:0 -50%;background:#000a;color:#fff;border:0;width:42px;height:56px;font-size:24px}
+.nav.p{left:0}.nav.n{right:0}
+.lb{background:#000;max-width:96vw}
+.lb figcaption{color:#fff;padding:10px 16px;font-size:14px}
+</style></head><body>
+<header id="hd"><div class="wrap"><a class="logo" href="index.html">한옥숙박체험관</a><button class="menu-btn" aria-label="메뉴 열기" aria-expanded="false">☰</button><nav><a href="rooms.html">객실</a><a href="gallery.html" aria-current="page">갤러리</a><a href="guide.html">이용안내</a><a href="perks.html">이용 혜택</a><a href="travel.html">한옥마을 여행</a><a href="location.html">찾아오시는 길</a><a class="btn" href="index.html#book">예약하기</a></nav></div></header>
+<main>
+<div class="phero" style="background-image:url(images/1.jpg)"><div class="wrap"><small>Gallery</small><h1>갤러리</h1><p>마당, 골목, 객실과 공용 공간까지 사진으로 둘러보세요.</p></div></div>
+<div class="crumb"><div class="wrap"><a href="index.html">홈</a><span>/</span><b>갤러리</b><div class="sub"><a href="rooms.html">객실 안내</a><a href="gallery.html" aria-current="page">갤러리</a><a href="guide.html">이용안내</a><a href="perks.html">이용 혜택</a><a href="travel.html">전주한옥마을여행</a><a href="location.html">찾아오시는 길</a><a href="index.html#book">실시간 예약</a></div></div></div>
+<section id="gallery"><div class="wrap">
+  <h2 class="rv">갤러리</h2>
+  <p class="lead rv">마당, 골목, 객실과 공용 공간까지. 사진을 누르면 크게 볼 수 있어요.</p>
+  <div class="tabs rv" id="tabs"></div>
+  <div class="masonry" id="masonry"></div>
+</div></section>
+<div class="cta-band"><div class="wrap rv"><h2>전주 한옥에서의 하룻밤</h2><p>날짜와 인원을 고르면 예약 가능한 객실을 바로 확인할 수 있어요.</p><a class="btn" href="index.html#book">예약하기</a> <a class="btn ghost" href="rooms.html">객실 보기</a></div></div>
+</main>
+<footer><div class="wrap"><span>© <span id="yr"></span> 한옥숙박체험관 · Jeonju Hanok Korean House</span><span>전북 전주 한옥마을<a href="rooms.html">객실</a><a href="gallery.html" aria-current="page">갤러리</a><a href="guide.html">이용안내</a><a href="perks.html">이용 혜택</a><a href="travel.html">한옥마을 여행</a><a href="location.html">찾아오시는 길</a></span></div></footer>
+<dialog id="ld" class="lb"><button class="x" data-close aria-label="닫기">×</button>
+  <div class="stage"><img id="limg" alt=""><button class="nav p" id="lp" aria-label="이전 사진">‹</button><button class="nav n" id="ln" aria-label="다음 사진">›</button></div>
+  <figcaption id="lcap"></figcaption>
+</dialog>
+<script src="js/common.js"></script><script src="js/page.js"></script><script src="js/fade.js"></script>
+<script>
+const $=s=>document.querySelector(s),img=n=>`images/${n}.jpg`;
+const SHOTS=[
+ ['35','마당과 한옥 전경','yard'],['9','해 질 녘 한옥마을 골목','yard'],['3','밤의 마당','yard'],['20','마당의 파라솔 쉼터','yard'],
+ ['21','꽃이 핀 마당','yard'],['18','저녁 마당','yard'],['16','숙소 앞 골목','yard'],['24','벽돌 담장 골목','yard'],
+ ['19','밤의 골목 간판','yard'],['8','객실 앞 툇마루','yard'],['14','툇마루가 있는 한옥','yard'],['6','능소화가 핀 담장','yard'],
+ ['7','골목 입구 간판','yard'],['15','골목 안내 간판','yard'],['27','골목 풍경','yard'],['5','한옥 문살 창호','yard'],
+ ['11','창호 너머 풍경','room'],['23','한복 문양 이불','room'],['25','수건과 어메니티','room'],['12','옷걸이와 거울','room'],
+ ['4','다기 세트','room'],['10','화분과 열매','room'],
+ ['2','공용 주방','common'],['13','공용 주방 한켠','common'],['28','공용 주방의 커피 머신','common'],['29','공용 주방 선반','common'],['26','토스트와 커피','common']
+];
+const CATS={all:'전체',yard:'마당·골목',room:'객실 소품',common:'공용 공간'};
+const ld=$('#ld');let cat='all',gl=[],gi=0;
+$('#tabs').innerHTML=Object.entries(CATS).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===cat}">${v}</button>`).join('');
+function renderG(){gl=SHOTS.filter(s=>cat==='all'||s[2]===cat);
+ $('#masonry').innerHTML=gl.map((s,i)=>`<button data-i="${i}"><img src="${img(s[0])}" alt="${s[1]}" loading="lazy"></button>`).join('');
+ [...$('#tabs').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cat))}
+$('#tabs').onclick=e=>{if(e.target.dataset.k){cat=e.target.dataset.k;renderG()}};
+function showL(i){gi=(i+gl.length)%gl.length;fadeTo($('#limg'),img(gl[gi][0]),gl[gi][1]);$('#lcap').textContent=`${gl[gi][1]} (${gi+1}/${gl.length})`}
+$('#masonry').onclick=e=>{const b=e.target.closest('button');if(b){showL(+b.dataset.i);ld.showModal()}};
+$('#lp').onclick=()=>showL(gi-1);$('#ln').onclick=()=>showL(gi+1);
+document.addEventListener('keydown',e=>{if(!ld.open)return;
+ if(e.key==='ArrowLeft')showL(gi-1);if(e.key==='ArrowRight')showL(gi+1)});
+ld.addEventListener('click',e=>{if(e.target===ld||e.target.dataset.close!==undefined)ld.close()});
+renderG();
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body></html>
