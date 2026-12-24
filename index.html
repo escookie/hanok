@@ -28,8 +28,12 @@ h2{font:700 clamp(26px,4vw,38px)/1.3 var(--serif);margin-bottom:12px}
 /* header */
 header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,color .3s;color:#fff}
 header.solid{background:rgba(255,254,251,.96);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+header:not(.solid):not(.open){text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 10px rgba(0,0,0,.3)}
+header .btn{text-shadow:none}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{font:900 20px var(--serif);color:inherit;text-decoration:none}
+.logo img{display:block}
+header:not(.solid):not(.open) .logo img{filter:brightness(0) invert(1) drop-shadow(0 1px 3px rgba(0,0,0,.55))}
 nav{display:flex;gap:26px;align-items:center}
 nav a{color:inherit;text-decoration:none;font-size:15px}
 nav a:hover{text-decoration:underline;text-underline-offset:6px}
@@ -173,8 +177,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </head>
 <body>
 <header id="hd"><div class="wrap">
-  <a class="logo" href="#top">한옥숙박체험관</a>
-  <button class="menu-btn" aria-label="메뉴 열기" aria-expanded="false">☰</button><nav><a href="rooms.html">객실</a><a href="gallery.html">갤러리</a><a href="guide.html">이용안내</a><a href="perks.html">이용 혜택</a><a href="travel.html">한옥마을 여행</a><a href="location.html">찾아오시는 길</a><a class="btn" href="#book">예약하기</a></nav>
+  <a class="logo" href="#top"><img src="images/logo.svg" alt="한옥숙박체험관" width="145" height="32"></a>
+  <button class="menu-btn" aria-label="메뉴 열기" aria-expanded="false">☰</button><nav><a href="rooms.html">객실</a><a href="gallery.html">갤러리</a><a href="guide.html">이용안내</a><a href="perks.html">이용 혜택</a><a href="travel.html">한옥마을 여행</a><a href="location.html">찾아오시는 길</a><a class="btn" href="https://booking.ddnayo.com/booking-calendar-status?accommodationId=9146" target="_blank" rel="noopener">예약하기</a></nav>
 </div></header>
 
 <main id="top">

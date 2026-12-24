@@ -21,6 +21,10 @@ header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,color 
 header.solid,header.open{background:rgba(255,254,251,.97);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{font:900 20px var(--serif);color:inherit;text-decoration:none;white-space:nowrap}
+.logo img{display:block}
+header:not(.solid):not(.open) .logo img{filter:brightness(0) invert(1) drop-shadow(0 1px 3px rgba(0,0,0,.55))}
+header:not(.solid):not(.open){text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 10px rgba(0,0,0,.3)}
+header .btn{text-shadow:none}
 nav{display:flex;gap:22px;align-items:center}
 nav a{color:inherit;text-decoration:none;font-size:15px;white-space:nowrap}
 nav a:hover,nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}

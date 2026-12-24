@@ -31,10 +31,10 @@
 .nc b{display:block;font:900 22px var(--serif);margin-bottom:4px}
 .nc span{font-size:14.5px;color:var(--stone)}
 </style></head><body>
-<header id="hd"><div class="wrap"><a class="logo" href="index.html">한옥숙박체험관</a><button class="menu-btn" aria-label="메뉴 열기" aria-expanded="false">☰</button><nav><a href="rooms.html">객실</a><a href="gallery.html">갤러리</a><a href="guide.html">이용안내</a><a href="perks.html">이용 혜택</a><a href="travel.html">한옥마을 여행</a><a href="location.html" aria-current="page">찾아오시는 길</a><a class="btn" href="index.html#book">예약하기</a></nav></div></header>
+<header id="hd"><div class="wrap"><a class="logo" href="index.html"><img src="images/logo.svg" alt="한옥숙박체험관" width="145" height="32"></a><button class="menu-btn" aria-label="메뉴 열기" aria-expanded="false">☰</button><nav><a href="rooms.html">객실</a><a href="gallery.html">갤러리</a><a href="guide.html">이용안내</a><a href="perks.html">이용 혜택</a><a href="travel.html">한옥마을 여행</a><a href="location.html" aria-current="page">찾아오시는 길</a><a class="btn" href="https://booking.ddnayo.com/booking-calendar-status?accommodationId=9146" target="_blank" rel="noopener">예약하기</a></nav></div></header>
 <main>
 <div class="phero" style="background-image:url(images/2.jpg)"><div class="wrap"><small>Location</small><h1>찾아오시는 길</h1><p>한옥마을 한가운데, 걸어서 닿는 하룻밤.</p></div></div>
-<div class="crumb"><div class="wrap"><a href="index.html">홈</a><span>/</span><b>찾아오시는 길</b><div class="sub"><a href="rooms.html">객실 안내</a><a href="gallery.html">갤러리</a><a href="guide.html">이용안내</a><a href="perks.html">이용 혜택</a><a href="travel.html">전주한옥마을여행</a><a href="location.html" aria-current="page">찾아오시는 길</a><a href="index.html#book">실시간 예약</a></div></div></div>
+<div class="crumb"><div class="wrap"><a href="index.html">홈</a><span>/</span><b>찾아오시는 길</b><div class="sub"><a href="rooms.html">객실 안내</a><a href="gallery.html">갤러리</a><a href="guide.html">이용안내</a><a href="perks.html">이용 혜택</a><a href="travel.html">전주한옥마을여행</a><a href="location.html" aria-current="page">찾아오시는 길</a><a href="https://booking.ddnayo.com/booking-calendar-status?accommodationId=9146" target="_blank" rel="noopener">실시간 예약</a></div></div></div>
 
 <section><div class="wrap">
  <h2 class="rv">찾아오시는 길</h2>
@@ -69,7 +69,7 @@
 <script src="js/common.js"></script><script src="js/page.js"></script><script>
 const S=window.SITE;
 document.getElementById('addrLine').innerHTML=S.addr?'주소 · '+S.addr:'주소 · 전북 전주 한옥마을 (정확한 위치는 아래 지도에서 확인하세요)';
-document.getElementById('telLine').innerHTML=S.tel?'문의 · <a href="tel:'+S.tel.replace(/[^0-9+]/g,'')+'">'+S.tel+'</a>':'문의 · 네이버 예약 페이지에서 문의하실 수 있어요';
+document.getElementById('telLine').innerHTML=S.tel?'문의 · <a href="tel:'+S.tel.replace(/[^0-9+]/g,'')+'">'+S.tel+'</a>':'문의 · 네이버 지도 페이지에서 문의하실 수 있어요';
 document.getElementById('mapBtn').href=S.naver;
 </script>
 <script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
