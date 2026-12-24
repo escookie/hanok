@@ -225,27 +225,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <section id="book" class="book"><div class="wrap">
   <h2>예약하기</h2>
-  <p class="lead">날짜와 인원을 고르면 예약 가능한 객실과 예상 요금이 바로 계산됩니다.</p>
-  <div class="bk">
-    <form id="form" novalidate>
-      <div><label for="in">체크인</label><input type="date" id="in" required></div>
-      <div><label for="out">체크아웃</label><input type="date" id="out" required></div>
-      <div><label for="gs">인원</label><input type="number" id="gs" min="1" max="6" value="2" required></div>
-      <div><label for="room">객실</label><select id="room" required></select></div>
-      <div><label for="nm">예약자 이름</label><input id="nm" autocomplete="name" required></div>
-      <div><label for="tel">연락처</label><input id="tel" type="tel" autocomplete="tel" placeholder="010-0000-0000" required></div>
-      <div class="full"><label for="memo">요청 사항 (선택)</label><textarea id="memo" rows="2"></textarea></div>
-      <div class="full"><button class="btn" type="submit">예약 요청하기</button><p class="msg" id="msg" role="alert"></p></div>
-    </form>
-    <div>
-      <div class="panel" style="margin-bottom:18px">
-        <h3>예상 요금</h3>
-        <div class="sum" id="sum"><span>날짜와 객실을 선택해 주세요.</span><span></span></div>
-        <p class="note">요금은 객실별 최저가(일~목)와 최고가(금·토) 기준 예상 금액이며, 실제 요금은 예약 확정 시 안내됩니다.</p>
-      </div>
-      <div class="panel"><h3>내 예약 요청</h3><div id="mine"></div></div>
-    </div>
-  </div>
+  <p class="lead">실시간 예약창에서 날짜별 예약 현황과 요금을 확인하고 예약하세요.</p>
+  <a class="btn" href="https://booking.ddnayo.com/booking-calendar-status?accommodationId=9146" target="_blank" rel="noopener">실시간 예약하기</a>
 </div></section>
 </main>
 
@@ -268,11 +249,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 const $=s=>document.querySelector(s), won=n=>n.toLocaleString('ko-KR')+'원';
 
 const img=n=>`images/${n}.jpg`;
-const BK='hanok_bookings_v1';
-const load=()=>{try{return JSON.parse(localStorage.getItem(BK)||'[]')}catch(e){return []}};
-const save=a=>{try{localStorage.setItem(BK,JSON.stringify(a));return true}catch(e){return false}};
-let mem=load();
-
 /* header + hero */
 let sx=null,dx=0;
 const hd=$('#hd');addEventListener('scroll',()=>hd.classList.toggle('solid',scrollY>60),{passive:true});hd.classList.toggle('solid',scrollY>60);
@@ -315,53 +291,6 @@ const end=()=>{if(sx===null)return;sx=null;hero.classList.remove('drag');
 hero.addEventListener('pointerup',end);
 hero.addEventListener('pointercancel',end);
 
-/* booking */
-const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
-const today=new Date(),tmr=new Date(today.getFullYear(),today.getMonth(),today.getDate()+1);
-$('#in').min=iso(today);$('#out').min=iso(tmr);
-function nightsOf(i,o){const r=[];if(!i||!o)return r;for(let d=parse(i);d<parse(o);d.setDate(d.getDate()+1))r.push(new Date(d));return r}
-const busy=(rid,ns)=>mem.some(b=>b.room===rid&&nightsOf(b.in,b.out).some(n=>ns.some(m=>iso(m)===iso(n))));
-function calc(){
- const i=$('#in').value,o=$('#out').value,g=+$('#gs').value||1,ns=nightsOf(i,o);
- if(i){const m=new Date(parse(i));m.setDate(m.getDate()+1);$('#out').min=iso(m);if(o&&o<=i)$('#out').value=''}
- const cur=+$('#room').value||0;
- $('#room').innerHTML='<option value="">객실 선택</option>'+ROOMS.map(r=>{
-  const why=r.cap<g?`최대 ${r.cap}인`:(ns.length&&busy(r.id,ns)?'예약 불가':'');
-  return `<option value="${r.id}"${why?' disabled':''}>${r.name} (최대 ${r.cap}인)${why?' – '+why:''}</option>`}).join('');
- const ok=ROOMS.find(r=>r.id===cur&&r.cap>=g&&!(ns.length&&busy(r.id,ns)));
- if(ok)$('#room').value=cur;
- const r=ROOMS.find(x=>x.id===+$('#room').value);
- if(!r||!ns.length){$('#sum').innerHTML='<span>날짜와 객실을 선택해 주세요.</span><span></span>';return null}
- const wk=ns.filter(d=>d.getDay()===5||d.getDay()===6).length,wd=ns.length-wk,tot=wd*r.min+wk*r.max;
- $('#sum').innerHTML=`<span>${r.name} · ${ns.length}박</span><span></span>
-  ${wd?`<span>일~목 ${wd}박 × ${won(r.min)}</span><span>${won(wd*r.min)}</span>`:''}
-  ${wk?`<span>금·토 ${wk}박 × ${won(r.max)}</span><span>${won(wk*r.max)}</span>`:''}
-  <b>합계(예상)</b><b class="t">${won(tot)}</b>`;
- return tot}
-['in','out','gs','room'].forEach(id=>$('#'+id).addEventListener('change',calc));
-$('#gs').addEventListener('input',calc);
-
-function renderMine(){
- $('#mine').innerHTML=mem.length?mem.slice().reverse().map(b=>{const r=ROOMS.find(x=>x.id===b.room);
-  return `<div class="res"><span><b>${r.name}</b> · ${b.in} ~ ${b.out}<br>${b.guests}명 · ${b.name} · ${won(b.total)}<br><span class="note">접수번호 ${b.id}</span></span><button data-c="${b.id}">취소</button></div>`}).join(''):'<p class="note">아직 접수한 예약 요청이 없습니다.</p>'}
-$('#mine').onclick=e=>{const id=e.target.dataset.c;if(id&&confirm('이 예약 요청을 취소할까요?')){mem=mem.filter(b=>b.id!==id);save(mem);renderMine();calc()}};
-$('#form').addEventListener('submit',e=>{
- e.preventDefault();const m=$('#msg');m.style.color='#ffd9d2';
- const v=id=>$('#'+id).value.trim(),ns=nightsOf(v('in'),v('out')),rid=+v('room'),g=+v('gs');
- if(!ns.length)return m.textContent='체크인·체크아웃 날짜를 확인해 주세요. 최소 1박입니다.';
- if(!rid)return m.textContent='객실을 선택해 주세요.';
- if(!v('nm'))return m.textContent='예약자 이름을 입력해 주세요.';
- if(!/^[0-9\-\s+]{9,15}$/.test(v('tel')))return m.textContent='연락처를 숫자로 입력해 주세요. 예: 010-0000-0000';
- if(busy(rid,ns))return m.textContent='선택한 날짜에 이미 예약된 객실입니다. 다른 날짜나 객실을 골라 주세요.';
- const total=calc();
- const b={id:'H'+Date.now().toString(36).toUpperCase(),room:rid,in:v('in'),out:v('out'),guests:g,name:v('nm'),tel:v('tel'),memo:v('memo'),total};
- mem.push(b);save(mem);renderMine();calc();
- $('#mine').insertAdjacentHTML('afterbegin',`<div class="ok">예약 요청이 접수되었습니다. 접수번호 <b>${b.id}</b></div>`);
- m.style.color='#cdeede';m.textContent='접수되었습니다. 아래 "내 예약 요청"에서 확인하세요.';
- e.target.reset();$('#gs').value=2;calc()});
-
-renderMine();calc();
 </script>
 <script>
 /* main gallery */
@@ -461,14 +390,14 @@ renderMine();calc();
 <script>
 /* main rooms */
 (function(){
- const NAVER_URL='https://map.naver.com/p/search/%ED%95%9C%EC%98%A5%EC%88%99%EB%B0%95%EC%B2%B4%ED%97%98%EA%B4%80/place/97130487?c=15.00,0,0,0,dh&placePath=%2Fhome%3Fbk_query%3D%ED%95%9C%EC%98%A5%EC%88%99%EB%B0%95%EC%B2%B4%ED%97%98%EA%B4%80%26entry%3Dbmp%26from%3Dmap%26fromPanelNum%3D2%26timestamp%3D202612170912%26locale%3Dko%26svcName%3Dmap_pcv5%26searchText%3D%ED%95%9C%EC%98%A5%EC%88%99%EB%B0%95%EC%B2%B4%ED%97%98%EA%B4%80%26businessCategory%3Dguesthouse';
+ const BOOK_URL='https://booking.ddnayo.com/booking-calendar-status?accommodationId=9146';
  const roomPics=r=>[1,2,3,4,5].map(i=>img(`${r.id}-${i}`)),pos={},grid=document.getElementById('roomGrid');
  grid.innerHTML=ROOMS.map(r=>{const ps=roomPics(r),k=pos[r.id]=ps.indexOf(img(r.cover));
   return `<div class="card" data-id="${r.id}"><div class="pic"><img src="${ps[k]}" alt="${r.name} 사진 ${k+1}" loading="lazy">
   <button class="nav p" data-d="-1" aria-label="${r.name} 이전 사진">‹</button><button class="nav n" data-d="1" aria-label="${r.name} 다음 사진">›</button><span class="cnt">${k+1}/${ps.length}</span></div><div class="body">
   <h3>${r.name}<small>${r.rate?'★ '+r.rate+' · ':''}${r.rv?'리뷰 '+r.rv:''}</small></h3>
   <p>${r.desc}</p><p style="margin:0 0 8px">기준 ${r.base}인 · 최대 ${r.cap}인 · 욕실 1</p>
-  <div class="price">${won(r.min)} ~ ${won(r.max)} <span>/ 1박</span></div><a class="more" href="${NAVER_URL}" target="_blank" rel="noopener">상세 보기 · 예약</a></div></div>`}).join('');
+  <div class="price">${won(r.min)} ~ ${won(r.max)} <span>/ 1박</span></div><a class="more" href="${BOOK_URL}" target="_blank" rel="noopener">상세 보기 · 예약</a></div></div>`}).join('');
  grid.onclick=e=>{const n=e.target.closest('.nav'),c=e.target.closest('.card');if(!n||!c)return;
   const r=ROOMS.find(x=>x.id===+c.dataset.id),ps=roomPics(r),k=(pos[r.id]+ +n.dataset.d+ps.length)%ps.length;pos[r.id]=k;
   fadeTo(c.querySelector('.pic img'),ps[k],`${r.name} 사진 ${k+1}`);c.querySelector('.cnt').textContent=`${k+1}/${ps.length}`};
